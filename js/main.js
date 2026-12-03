@@ -63,49 +63,50 @@ async function buscarSuperheroe(event) {
         for (const data of resultados) {
             const tarjeta = document.createElement('article');
             tarjeta.className = 'hero-card';
-            const principal = document.createElement('section');
-            
-            const nombre = document.createElement('h2');
-            //clases
-            nombre.textContent = `Nombre: ${data.name}`;
-            tarjeta.appendChild(nombre);
 
-            const id = document.createElement('p');
-            //clases
+            const encabezado = document.createElement('div');
+            encabezado.className = 'hero-card__heading';
+
+            const nombre = document.createElement('h3');
+            nombre.className = 'hero-card__name';
+            nombre.textContent = `Nombre: ${data.name}`;
+            encabezado.appendChild(nombre);
+
+            const id = document.createElement('span');
+            id.className = 'hero-card__id';
             id.textContent = `ID: ${data.id}`;
-            tarjeta.appendChild(id);
+            encabezado.appendChild(id);
+            tarjeta.appendChild(encabezado);
 
             const estadisticas = document.createElement('ul');
-            //clases 
+            estadisticas.className = 'hero-card__stats';
 
             const inteligencia = document.createElement('li');
+            inteligencia.className = 'hero-card__stat hero-card__stat--intelligence';
             inteligencia.textContent = `Inteligencia: ${data.powerstats.intelligence}`;
-            //Añadir las clases aqui
             estadisticas.appendChild(inteligencia);
 
             const velocidad = document.createElement('li');
+            velocidad.className = 'hero-card__stat hero-card__stat--speed';
             velocidad.textContent = `Velocidad: ${data.powerstats.speed}`;
-            //Añadir las clases
             estadisticas.appendChild(velocidad);
 
             const durabilidad = document.createElement('li');
+            durabilidad.className = 'hero-card__stat hero-card__stat--durability';
             durabilidad.textContent = `Durabilidad: ${data.powerstats.durability}`;
-            //Clases
             estadisticas.appendChild(durabilidad);
 
             const poder = document.createElement('li');
+            poder.className = 'hero-card__stat hero-card__stat--power';
             poder.textContent = `Poder: ${data.powerstats.power}`;
-            //Clases
             estadisticas.appendChild(poder);
 
             const combate = document.createElement('li');
+            combate.className = 'hero-card__stat hero-card__stat--combat';
             combate.textContent = `Combate: ${data.powerstats.combat}`;
-            //clases
             estadisticas.appendChild(combate);
 
             tarjeta.appendChild(estadisticas);
-
-            const biografia = document.createElement('div');
             contenedorResultados.appendChild(tarjeta);
         }
 

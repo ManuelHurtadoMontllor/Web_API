@@ -166,6 +166,91 @@ button:hover {
     display: none;
 }
 
+#hero-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1rem;
+    align-content: start;
+}
+
+#results-title {
+    grid-column: 1 / -1;
+    margin-bottom: 0.25rem;
+}
+
+.hero-card {
+    min-width: 0;
+    padding: 1.25rem;
+    border: 2px solid var(--color-ink);
+    border-top: 4px solid var(--color-ink);
+    background: var(--color-white);
+    box-shadow: 4px 4px 0 rgb(23 23 23 / 8%);
+}
+
+.hero-card:nth-of-type(even) {
+    border-top-color: var(--color-accent);
+}
+
+.hero-card__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.hero-card__name {
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    letter-spacing: -0.05em;
+    overflow-wrap: anywhere;
+}
+
+.hero-card__id {
+    flex: 0 0 auto;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--color-ink);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.hero-card__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-card__stat {
+    min-width: 0;
+    padding: 0.7rem;
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.hero-card__stat::before {
+    display: block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-bottom: 0.45rem;
+    background: var(--color-accent);
+    content: "";
+}
+
 #hero-card:not([hidden]) {
     display: grid;
     grid-template-columns: minmax(120px, 0.8fr) minmax(0, 1.2fr);
@@ -224,6 +309,10 @@ dd {
 }
 
 @media (max-width: 440px) {
+    .hero-card__stats {
+        grid-template-columns: 1fr;
+    }
+
     #hero-card:not([hidden]) {
         grid-template-columns: 1fr;
     }
