@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Busca información de tus superhéroes favoritos.">
+    <title>Superhero API | Buscador de superhéroes</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Buscador de superhéroes</h1>
+        <p>Descubre información sobre tus personajes favoritos.</p>
+    </header>
+
+    <main>
+        <section aria-labelledby="search-title">
+            <h2 id="search-title">Encuentra un superhéroe</h2>
+            <form id="search-form" onsubmit="buscarSuperheroe(event)">
+                <label for="hero-search">Nombre o ID del superhéroe</label>
+                <input
+                    type="search"
+                    id="hero-search"
+                    name="hero"
+                    placeholder="Por ejemplo: Batman o 70"
+                    required
+                >
+                <button type="submit">Buscar</button>
+            </form>
+            <p id="search-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="hero-results" aria-labelledby="results-title" aria-live="polite">
+            <h2 id="results-title">Resultado</h2>
+            <article id="hero-card" hidden>
+                <img id="hero-image" src="" alt="">
+                <h3 id="hero-name"></h3>
+                <dl>
+                    <dt>Nombre completo</dt>
+                    <dd id="hero-full-name"></dd>
+                    <dt>Editorial</dt>
+                    <dd id="hero-publisher"></dd>
+                    <dt>Primera aparición</dt>
+                    <dd id="hero-first-appearance"></dd>
+                    <dt>Ocupación</dt>
+                    <dd id="hero-occupation"></dd>
+                </dl>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
