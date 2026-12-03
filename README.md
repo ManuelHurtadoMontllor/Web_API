@@ -1,19 +1,19 @@
 # Buscador de superhéroes
 
 Práctica de conexiones a una API desde una página web. El proyecto utiliza
-[Superhero API](https://superheroapi.com/) para buscar personajes y mostrar
-información sobre ellos.
+[el conjunto de datos Superhero API de akabab](https://akabab.github.io/superhero-api/api/all.json)
+para buscar personajes y mostrar información sobre ellos.
 
 ## Estado del proyecto
 
-La página incluye un formulario de búsqueda y una zona para los resultados. El
-JavaScript realiza una petición `fetch` al endpoint de búsqueda y, si recibe
-resultados, genera tarjetas con el nombre, el ID y las estadísticas de poder
-(inteligencia, velocidad, durabilidad, poder y combate).
+La página incluye un formulario de búsqueda y una zona para los resultados.
+JavaScript descarga la lista JSON una vez y filtra los personajes por nombre
+(sin distinguir mayúsculas) o por ID exacto. Los resultados se muestran en
+tarjetas con el nombre, el ID y las estadísticas de poder: inteligencia,
+velocidad, durabilidad, poder y combate.
 
-La práctica está en desarrollo. La petición y la presentación de resultados
-todavía deben probarse con una respuesta válida de la API. El tratamiento de
-errores y de búsquedas sin resultados también está pendiente.
+La interfaz muestra mensajes de estado para búsquedas sin coincidencias y
+errores al cargar los datos.
 
 ## Diseño
 
@@ -26,7 +26,7 @@ pequeñas y contempla el uso con teclado.
 - HTML
 - CSS
 - JavaScript (Fetch API)
-- Superhero API
+- JSON de Superhero API (akabab)
 
 No se necesitan dependencias de npm para esta versión.
 
@@ -56,18 +56,12 @@ diseño. Para probar peticiones `fetch`, es preferible usar un servidor local.
 
 ## API y CORS
 
-La búsqueda usa el formato de endpoint
-`https://superheroapi.com/api/{token}/search/{nombre}`. Se necesita un token
-válido de Superhero API; no se incluye aquí.
+La aplicación obtiene la lista completa desde
+`https://akabab.github.io/superhero-api/api/all.json`. El recurso permite
+peticiones desde otros orígenes (CORS) y no requiere token. La promesa de
+descarga se conserva en memoria para reutilizar los datos en búsquedas
+posteriores, sin volver a solicitar el JSON cada vez.
 
-El token está actualmente escrito en `js/main.js`, por lo que queda visible
-para cualquiera que inspeccione la página. No se debe publicar un token que se
-considere secreto. En una aplicación pública, las credenciales deben mantenerse
-en un servidor y no en el JavaScript del navegador.
-
-El navegador puede bloquear la petición si la API no permite solicitudes
-Cross-Origin (CORS). Abrir la página desde `file://` además puede producir un
-origen `null`; usar Live Server elimina ese origen `null`, pero no puede
-habilitar CORS en la API. En las pruebas actuales, Live Server tampoco llegó a
-servir la página correctamente (`ERR_EMPTY_RESPONSE`), así que queda pendiente
-verificar el acceso local y la petición a la API.
+Al ser un archivo estático con todos los personajes, la primera petición
+descarga la lista completa y el filtrado por nombre o ID se realiza en el
+navegador.
