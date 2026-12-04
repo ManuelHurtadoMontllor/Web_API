@@ -258,7 +258,17 @@ button:hover {
     padding: 1.25rem;
 }
 
+.hero-card__thumbnail {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    object-fit: cover;
+}
+
 .hero-card__name {
+    flex: 1;
     min-width: 0;
     margin: 0;
     font-size: clamp(1.15rem, 2vw, 1.5rem);

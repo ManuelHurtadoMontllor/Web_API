@@ -109,7 +109,19 @@ async function buscarSuperheroe(event) {
 
             const nombre = document.createElement('h3');
             nombre.className = 'hero-card__name';
-            nombre.textContent = mostrarValor(biography.aliases && biography.aliases[0] || data.name);
+            nombre.textContent = mostrarValor(data.name);
+
+            const miniatura = document.createElement('img');
+            miniatura.className = 'hero-card__thumbnail';
+            miniatura.src = data.images && (data.images.sm || data.images.xs)
+                ? data.images.sm || data.images.xs
+                : '';
+            miniatura.alt = `Imagen de ${mostrarValor(data.name)}`;
+            miniatura.loading = 'lazy';
+            if (miniatura.src) {
+                resumen.appendChild(miniatura);
+            }
+
             resumen.appendChild(nombre);
 
             const id = document.createElement('span');
