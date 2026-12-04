@@ -83,6 +83,7 @@ async function buscarSuperheroe(event) {
 
             const stats_title = document.createElement('legend');
             stats_title.textContent = 'Estadísticas'
+            estadisticas.appendChild(stats_title);
             const inteligencia = document.createElement('li');
             inteligencia.className = 'hero-card__stat hero-card__stat--intelligence';
             inteligencia.textContent = `Inteligencia: ${data.powerstats.intelligence}`;
