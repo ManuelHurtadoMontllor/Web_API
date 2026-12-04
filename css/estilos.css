@@ -295,11 +295,26 @@ button:hover {
     font-weight: 700;
 }
 
+.hero-card__overview {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.hero-card__overview--without-image {
+    grid-template-columns: 1fr;
+}
+
+.hero-card__stats-panel {
+    min-width: 0;
+}
+
 .hero-card__image {
     display: block;
     width: min(100%, 240px);
     max-height: 320px;
-    margin: 0 auto;
+    margin: 0;
     border: 1px solid var(--color-line);
     background: var(--color-paper);
     object-fit: contain;

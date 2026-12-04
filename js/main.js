@@ -137,6 +137,9 @@ async function buscarSuperheroe(event) {
             slug.textContent = `Slug: ${mostrarValor(data.slug)}`;
             contenido.appendChild(slug);
 
+            const resumenVisual = document.createElement('div');
+            resumenVisual.className = 'hero-card__overview';
+
             const imagen = document.createElement('img');
             imagen.className = 'hero-card__image';
             imagen.src = data.images && (data.images.md || data.images.sm)
@@ -145,8 +148,13 @@ async function buscarSuperheroe(event) {
             imagen.alt = `Imagen de ${mostrarValor(data.name)}`;
             imagen.loading = 'lazy';
             if (imagen.src) {
-                contenido.appendChild(imagen);
+                resumenVisual.appendChild(imagen);
+            } else {
+                resumenVisual.classList.add('hero-card__overview--without-image');
             }
+
+            const panelEstadisticas = document.createElement('div');
+            panelEstadisticas.className = 'hero-card__stats-panel';
 
             const estadisticas = document.createElement('ul');
             estadisticas.className = 'hero-card__stats';
@@ -168,7 +176,9 @@ async function buscarSuperheroe(event) {
             const tituloEstadisticas = document.createElement('h4');
             tituloEstadisticas.className = 'hero-card__section-title';
             tituloEstadisticas.textContent = 'Estadísticas';
-            contenido.append(tituloEstadisticas, estadisticas);
+            panelEstadisticas.append(tituloEstadisticas, estadisticas);
+            resumenVisual.appendChild(panelEstadisticas);
+            contenido.appendChild(resumenVisual);
 
             contenido.appendChild(crearSeccionDatos('Apariencia', [
                 ['Género', appearance.gender],
