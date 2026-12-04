@@ -314,7 +314,7 @@ button:hover {
 
 .hero-card__overview {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-columns: 1fr;
     gap: 0.75rem;
     align-items: start;
 }
@@ -492,6 +492,11 @@ dd + dt {
 }
 
 @media (min-width: 601px) {
+    .hero-card__overview {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 1rem;
+    }
+
     main section[aria-labelledby="search-title"] {
         grid-template-columns: minmax(180px, 0.65fr) minmax(0, 1.35fr);
         grid-template-rows: auto auto;
