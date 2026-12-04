@@ -336,7 +336,7 @@ button:hover {
 }
 
 .hero-card__section-title + .hero-card__stats {
-    margin-top: -0.5rem;
+    margin-top: 0.5rem;
 }
 
 .hero-card__stat {
