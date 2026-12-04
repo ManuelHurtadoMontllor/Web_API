@@ -81,6 +81,8 @@ async function buscarSuperheroe(event) {
             const estadisticas = document.createElement('ul');
             estadisticas.className = 'hero-card__stats';
 
+            const stats_title = document.createElement('legend');
+            stats_title.textContent = 'Estadísticas'
             const inteligencia = document.createElement('li');
             inteligencia.className = 'hero-card__stat hero-card__stat--intelligence';
             inteligencia.textContent = `Inteligencia: ${data.powerstats.intelligence}`;
@@ -107,6 +109,16 @@ async function buscarSuperheroe(event) {
             estadisticas.appendChild(combate);
 
             tarjeta.appendChild(estadisticas);
+
+            const aparienca = document.createElement('ul');
+            apariencia.className = 'hero-card_appearance';
+
+            const genero = document.createElement('li');
+            genero.textContent = 'Género: ${data.appearance.gender}';
+            genero.className = 'hero-card_';
+
+            const raza = document.createElement('li');
+            raza.textContent = `Raza: ${data}`;`
             contenedorResultados.appendChild(tarjeta);
         }
 
