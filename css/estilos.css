@@ -20,6 +20,8 @@
 }
 
 body {
+    display: flex;
+    flex-direction: column;
     min-width: 320px;
     min-height: 100vh;
     margin: 0;
@@ -75,6 +77,7 @@ header p {
 
 main {
     display: grid;
+    flex: 1;
     grid-template-columns: 1fr;
     gap: 1.25rem;
     width: min(1100px, calc(100% - 2rem));
