@@ -168,7 +168,7 @@ button:hover {
 
 #hero-results {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    grid-template-columns: 1fr;
     gap: 1rem;
     align-content: start;
 }
