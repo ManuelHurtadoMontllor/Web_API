@@ -1,6 +1,40 @@
 const SUPERHEROES_URL = 'https://akabab.github.io/superhero-api/api/all.json';
 let superheroesPromise;
 
+function mostrarValor(valor) {
+    if (valor === null || valor === undefined || valor === '') {
+        return 'No disponible';
+    }
+
+    return Array.isArray(valor) ? valor.join(', ') : String(valor);
+}
+
+function crearSeccionDatos(titulo, datos) {
+    const seccion = document.createElement('section');
+    seccion.className = 'hero-card__section';
+
+    const encabezado = document.createElement('h4');
+    encabezado.className = 'hero-card__section-title';
+    encabezado.textContent = titulo;
+    seccion.appendChild(encabezado);
+
+    const lista = document.createElement('dl');
+    lista.className = 'hero-card__details';
+
+    for (const [etiqueta, valor] of datos) {
+        const termino = document.createElement('dt');
+        termino.textContent = etiqueta;
+
+        const definicion = document.createElement('dd');
+        definicion.textContent = mostrarValor(valor);
+
+        lista.append(termino, definicion);
+    }
+
+    seccion.appendChild(lista);
+    return seccion;
+}
+
 // Descarga la lista una sola vez y reutiliza la misma petición en búsquedas posteriores.
 async function cargarSuperheroes() {
     if (!superheroesPromise) {
@@ -61,65 +95,101 @@ async function buscarSuperheroe(event) {
         }
 
         for (const data of resultados) {
+            const powerstats = data.powerstats || {};
+            const appearance = data.appearance || {};
+            const biography = data.biography || {};
+            const work = data.work || {};
+            const connections = data.connections || {};
+
             const tarjeta = document.createElement('article');
             tarjeta.className = 'hero-card';
 
             const encabezado = document.createElement('div');
             encabezado.className = 'hero-card__heading';
 
+            const identidad = document.createElement('div');
+            identidad.className = 'hero-card__identity';
+
             const nombre = document.createElement('h3');
             nombre.className = 'hero-card__name';
-            nombre.textContent = `Nombre: ${data.name}`;
-            encabezado.appendChild(nombre);
+            nombre.textContent = mostrarValor(data.name);
+            identidad.appendChild(nombre);
 
             const id = document.createElement('span');
             id.className = 'hero-card__id';
-            id.textContent = `ID: ${data.id}`;
-            encabezado.appendChild(id);
+            id.textContent = `ID ${mostrarValor(data.id)}`;
+            identidad.appendChild(id);
+
+            const slug = document.createElement('p');
+            slug.className = 'hero-card__slug';
+            slug.textContent = `Slug: ${mostrarValor(data.slug)}`;
+            identidad.appendChild(slug);
+
+            encabezado.appendChild(identidad);
             tarjeta.appendChild(encabezado);
+
+            const imagen = document.createElement('img');
+            imagen.className = 'hero-card__image';
+            imagen.src = data.images && (data.images.md || data.images.sm)
+                ? data.images.md || data.images.sm
+                : '';
+            imagen.alt = `Imagen de ${mostrarValor(data.name)}`;
+            imagen.loading = 'lazy';
+            if (imagen.src) {
+                tarjeta.appendChild(imagen);
+            }
 
             const estadisticas = document.createElement('ul');
             estadisticas.className = 'hero-card__stats';
 
-            const stats_title = document.createElement('legend');
-            stats_title.textContent = 'Estadísticas'
-            estadisticas.appendChild(stats_title);
-            const inteligencia = document.createElement('li');
-            inteligencia.className = 'hero-card__stat hero-card__stat--intelligence';
-            inteligencia.textContent = `Inteligencia: ${data.powerstats.intelligence}`;
-            estadisticas.appendChild(inteligencia);
+            for (const [clave, etiqueta] of [
+                ['intelligence', 'Inteligencia'],
+                ['strength', 'Fuerza'],
+                ['speed', 'Velocidad'],
+                ['durability', 'Durabilidad'],
+                ['power', 'Poder'],
+                ['combat', 'Combate']
+            ]) {
+                const estadistica = document.createElement('li');
+                estadistica.className = `hero-card__stat hero-card__stat--${clave}`;
+                estadistica.textContent = `${etiqueta}: ${mostrarValor(powerstats[clave])}`;
+                estadisticas.appendChild(estadistica);
+            }
 
-            const velocidad = document.createElement('li');
-            velocidad.className = 'hero-card__stat hero-card__stat--speed';
-            velocidad.textContent = `Velocidad: ${data.powerstats.speed}`;
-            estadisticas.appendChild(velocidad);
+            const tituloEstadisticas = document.createElement('h4');
+            tituloEstadisticas.className = 'hero-card__section-title';
+            tituloEstadisticas.textContent = 'Estadísticas';
+            tarjeta.append(tituloEstadisticas, estadisticas);
 
-            const durabilidad = document.createElement('li');
-            durabilidad.className = 'hero-card__stat hero-card__stat--durability';
-            durabilidad.textContent = `Durabilidad: ${data.powerstats.durability}`;
-            estadisticas.appendChild(durabilidad);
+            tarjeta.appendChild(crearSeccionDatos('Apariencia', [
+                ['Género', appearance.gender],
+                ['Raza', appearance.race],
+                ['Altura', appearance.height && appearance.height[1] || appearance.height],
+                ['Peso', appearance.weight && appearance.weight[1] || appearance.weight],
+                ['Color de ojos', appearance.eyeColor],
+                ['Color de pelo', appearance.hairColor]
+            ]));
 
-            const poder = document.createElement('li');
-            poder.className = 'hero-card__stat hero-card__stat--power';
-            poder.textContent = `Poder: ${data.powerstats.power}`;
-            estadisticas.appendChild(poder);
+            tarjeta.appendChild(crearSeccionDatos('Biografía', [
+                ['Nombre completo', biography.fullName],
+                ['Alter egos', biography.alterEgos],
+                ['Alias', biography.aliases],
+                ['Lugar de nacimiento', biography.placeOfBirth],
+                ['Primera aparición', biography.firstAppearance],
+                ['Editorial', biography.publisher],
+                ['Alineación', biography.alignment]
+            ]));
 
-            const combate = document.createElement('li');
-            combate.className = 'hero-card__stat hero-card__stat--combat';
-            combate.textContent = `Combate: ${data.powerstats.combat}`;
-            estadisticas.appendChild(combate);
+            tarjeta.appendChild(crearSeccionDatos('Trabajo', [
+                ['Ocupación', work.occupation],
+                ['Base', work.base]
+            ]));
 
-            tarjeta.appendChild(estadisticas);
+            tarjeta.appendChild(crearSeccionDatos('Conexiones', [
+                ['Afiliaciones', connections.groupAffiliation],
+                ['Familiares', connections.relatives]
+            ]));
 
-            const aparienca = document.createElement('ul');
-            apariencia.className = 'hero-card_appearance';
-
-            const genero = document.createElement('li');
-            genero.textContent = 'Género: ${data.appearance.gender}';
-            genero.className = 'hero-card_';
-
-            const raza = document.createElement('li');
-            raza.textContent = `Raza: ${data}`;`
             contenedorResultados.appendChild(tarjeta);
         }
 
