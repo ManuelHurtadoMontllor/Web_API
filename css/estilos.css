@@ -2,15 +2,15 @@
     color-scheme: light;
     font-family: Arial, Helvetica, sans-serif;
     color: #171717;
-    background: #f2f2ef;
+    background: #efefec;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
 
     --color-ink: #171717;
-    --color-paper: #f2f2ef;
+    --color-paper: #efefec;
     --color-white: #fff;
-    --color-muted: #777773;
-    --color-line: #d7d7d1;
+    --color-muted: #696965;
+    --color-line: #d0d0ca;
     --color-accent: #e52421;
     --font-mono: "Courier New", Courier, monospace;
 }
@@ -25,7 +25,7 @@ body {
     margin: 0;
     background-color: var(--color-paper);
     background-image: radial-gradient(#c9c9c2 0.7px, transparent 0.7px);
-    background-size: 15px 15px;
+    background-size: 18px 18px;
 }
 
 header {
@@ -34,6 +34,7 @@ header {
     padding: clamp(2.5rem, 8vw, 7rem) max(1.5rem, calc((100vw - 1100px) / 2));
     color: var(--color-white);
     background-color: var(--color-ink);
+    border-bottom: 4px solid var(--color-accent);
     isolation: isolate;
 }
 
@@ -64,7 +65,9 @@ header h1 {
 
 header p {
     max-width: 440px;
-    margin: 1.5rem 0 0;
+    margin: 1.5rem 0 0 0.15rem;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--color-accent);
     color: #c4c4c0;
     font-size: clamp(1rem, 2vw, 1.2rem);
     line-height: 1.6;
@@ -91,7 +94,11 @@ main section {
     padding: clamp(1.5rem, 4vw, 2.5rem);
     border: 1px solid var(--color-line);
     background: var(--color-white);
-    box-shadow: 5px 5px 0 rgb(23 23 23 / 7%);
+    box-shadow: 5px 5px 0 rgb(23 23 23 / 9%);
+}
+
+main section[aria-labelledby="search-title"] {
+    border-top: 3px solid var(--color-ink);
 }
 
 h2 {
@@ -159,10 +166,16 @@ input {
     padding: 0.8rem 1rem;
     color: var(--color-ink);
     background: #f7f7f5;
+    transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 input::placeholder {
     color: var(--color-muted);
+}
+
+input:focus {
+    border-color: var(--color-accent);
+    background: var(--color-white);
 }
 
 input:focus-visible,
@@ -175,6 +188,7 @@ button {
     padding: 0.8rem 1rem;
     color: var(--color-white);
     background: var(--color-ink);
+    box-shadow: 3px 3px 0 var(--color-accent);
     cursor: pointer;
     font-family: var(--font-mono);
     font-weight: 700;
@@ -210,10 +224,16 @@ button:hover {
 
 .hero-card {
     min-width: 0;
-    border: 2px solid var(--color-ink);
+    border: 1px solid var(--color-ink);
     border-top: 4px solid var(--color-ink);
     background: var(--color-white);
     box-shadow: 4px 4px 0 rgb(23 23 23 / 8%);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.hero-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgb(23 23 23 / 12%);
 }
 
 .hero-card:nth-of-type(odd) {
@@ -226,8 +246,16 @@ button:hover {
     align-items: center;
     gap: 1rem;
     padding: 1.25rem;
+    background-image: radial-gradient(#d8d8d2 0.6px, transparent 0.6px);
+    background-position: right 1rem center;
+    background-size: 10px 10px;
     cursor: pointer;
     list-style: none;
+    transition: background-color 150ms ease;
+}
+
+.hero-card__summary:hover {
+    background-color: #f7f7f5;
 }
 
 .hero-card__summary::-webkit-details-marker {
@@ -288,8 +316,8 @@ button:hover {
     flex: 0 0 auto;
     padding: 0.35rem 0.5rem;
     border: 1px solid var(--color-ink);
-    color: var(--color-ink);
-    background: var(--color-paper);
+    color: var(--color-white);
+    background: var(--color-ink);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 700;
@@ -315,8 +343,10 @@ button:hover {
     width: min(100%, 240px);
     max-height: 320px;
     margin: 0;
-    border: 1px solid var(--color-line);
-    background: var(--color-paper);
+    border: 1px solid var(--color-ink);
+    background-color: var(--color-paper);
+    background-image: radial-gradient(#c9c9c2 0.7px, transparent 0.7px);
+    background-size: 12px 12px;
     object-fit: contain;
 }
 
@@ -324,6 +354,14 @@ button:hover {
     margin: 0;
     font-size: 1rem;
     letter-spacing: -0.03em;
+}
+
+.hero-card__stats-panel .hero-card__section-title {
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--color-line);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
 }
 
 .hero-card__stats {
@@ -344,7 +382,7 @@ button:hover {
     padding: 0.7rem;
     border: 1px solid var(--color-line);
     color: var(--color-ink);
-    background: var(--color-paper);
+    background: #f8f8f6;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 700;
@@ -365,6 +403,7 @@ main .hero-card__section {
     min-width: 0;
     padding: 1rem;
     border: 1px solid var(--color-line);
+    border-left: 2px solid var(--color-ink);
     background: #fafaf8;
     box-shadow: none;
 }
@@ -500,5 +539,9 @@ dd {
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
+    }
+
+    .hero-card:hover {
+        transform: none;
     }
 }
