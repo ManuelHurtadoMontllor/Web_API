@@ -9,9 +9,10 @@ para buscar personajes y mostrar información sobre ellos.
 La página incluye un formulario de búsqueda y una zona para los resultados.
 JavaScript descarga la lista JSON una vez y filtra los personajes por nombre
 (sin distinguir mayúsculas) o por ID exacto. Los resultados se muestran en
-tarjetas con su imagen, nombre, ID, slug, estadísticas de poder, apariencia,
-biografía, trabajo y conexiones. Los campos ausentes se indican como "No
-disponible".
+tarjetas desplegables. El resumen muestra el primer alias del personaje (o su
+nombre si no tiene alias) y el ID; al abrirlo aparecen la imagen, el slug, las
+estadísticas de poder, la apariencia, la biografía, el trabajo y las
+conexiones. Los campos ausentes se indican como "No disponible".
 
 La interfaz muestra mensajes de estado para búsquedas sin coincidencias y
 errores al cargar los datos.

@@ -101,32 +101,29 @@ async function buscarSuperheroe(event) {
             const work = data.work || {};
             const connections = data.connections || {};
 
-            const tarjeta = document.createElement('article');
+            const tarjeta = document.createElement('details');
             tarjeta.className = 'hero-card';
 
-            const encabezado = document.createElement('div');
-            encabezado.className = 'hero-card__heading';
-
-            const identidad = document.createElement('div');
-            identidad.className = 'hero-card__identity';
+            const resumen = document.createElement('summary');
+            resumen.className = 'hero-card__summary';
 
             const nombre = document.createElement('h3');
             nombre.className = 'hero-card__name';
-            nombre.textContent = mostrarValor(data.name);
-            identidad.appendChild(nombre);
+            nombre.textContent = mostrarValor(biography.aliases && biography.aliases[0] || data.name);
+            resumen.appendChild(nombre);
 
             const id = document.createElement('span');
             id.className = 'hero-card__id';
             id.textContent = `ID ${mostrarValor(data.id)}`;
-            identidad.appendChild(id);
+            resumen.appendChild(id);
+            tarjeta.appendChild(resumen);
 
+            const contenido = document.createElement('div');
+            contenido.className = 'hero-card__content';
             const slug = document.createElement('p');
             slug.className = 'hero-card__slug';
             slug.textContent = `Slug: ${mostrarValor(data.slug)}`;
-            identidad.appendChild(slug);
-
-            encabezado.appendChild(identidad);
-            tarjeta.appendChild(encabezado);
+            contenido.appendChild(slug);
 
             const imagen = document.createElement('img');
             imagen.className = 'hero-card__image';
@@ -136,7 +133,7 @@ async function buscarSuperheroe(event) {
             imagen.alt = `Imagen de ${mostrarValor(data.name)}`;
             imagen.loading = 'lazy';
             if (imagen.src) {
-                tarjeta.appendChild(imagen);
+                contenido.appendChild(imagen);
             }
 
             const estadisticas = document.createElement('ul');
@@ -159,9 +156,9 @@ async function buscarSuperheroe(event) {
             const tituloEstadisticas = document.createElement('h4');
             tituloEstadisticas.className = 'hero-card__section-title';
             tituloEstadisticas.textContent = 'Estadísticas';
-            tarjeta.append(tituloEstadisticas, estadisticas);
+            contenido.append(tituloEstadisticas, estadisticas);
 
-            tarjeta.appendChild(crearSeccionDatos('Apariencia', [
+            contenido.appendChild(crearSeccionDatos('Apariencia', [
                 ['Género', appearance.gender],
                 ['Raza', appearance.race],
                 ['Altura', appearance.height && appearance.height[1] || appearance.height],
@@ -170,7 +167,8 @@ async function buscarSuperheroe(event) {
                 ['Color de pelo', appearance.hairColor]
             ]));
 
-            tarjeta.appendChild(crearSeccionDatos('Biografía', [
+            contenido.appendChild(crearSeccionDatos('Biografía', [
+                ['Nombre del personaje', data.name],
                 ['Nombre completo', biography.fullName],
                 ['Alter egos', biography.alterEgos],
                 ['Alias', biography.aliases],
@@ -180,16 +178,17 @@ async function buscarSuperheroe(event) {
                 ['Alineación', biography.alignment]
             ]));
 
-            tarjeta.appendChild(crearSeccionDatos('Trabajo', [
+            contenido.appendChild(crearSeccionDatos('Trabajo', [
                 ['Ocupación', work.occupation],
                 ['Base', work.base]
             ]));
 
-            tarjeta.appendChild(crearSeccionDatos('Conexiones', [
+            contenido.appendChild(crearSeccionDatos('Conexiones', [
                 ['Afiliaciones', connections.groupAffiliation],
                 ['Familiares', connections.relatives]
             ]));
 
+            tarjeta.appendChild(contenido);
             contenedorResultados.appendChild(tarjeta);
         }
 
