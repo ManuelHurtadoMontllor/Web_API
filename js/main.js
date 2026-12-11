@@ -6,6 +6,7 @@ const ALINEACION_LABELS = {
     neutral: 'Neutral'
 };
 let superheroesPromise;
+let superheroesLoaded = [];
 
 function mostrarValor(valor) {
     if (valor === null || valor === undefined || valor === '') {
@@ -54,6 +55,139 @@ function poblarFiltro(select, valores, formatear = valor => valor) {
     }
 
     select.value = opciones.includes(valorSeleccionado) ? valorSeleccionado : '';
+}
+
+function obtenerEstadisticas(superhero) {
+    const powerstats = superhero.powerstats || {};
+    const nombres = {
+        intelligence: 'Inteligencia',
+        strength: 'Fuerza',
+        speed: 'Velocidad',
+        durability: 'Durabilidad',
+        power: 'Poder',
+        combat: 'Combate'
+    };
+
+    return Object.entries(nombres).map(([clave, nombre]) => ({
+        nombre,
+        clave,
+        valor: Number.isFinite(powerstats[clave]) ? powerstats[clave] : 0
+    }));
+}
+
+function poblarSimulador(superheroes) {
+    const fighterOne = document.getElementById('fighter-one');
+    const fighterTwo = document.getElementById('fighter-two');
+
+    const opciones = [...superheroes]
+        .sort((a, b) => a.name.localeCompare(b.name, 'es'))
+        .map(superhero => new Option(superhero.name, String(superhero.id)));
+
+    fighterOne.replaceChildren(new Option('Selecciona un personaje', ''), ...opciones.map(opcion => opcion.cloneNode(true)));
+    fighterTwo.replaceChildren(new Option('Selecciona un personaje', ''), ...opciones.map(opcion => opcion.cloneNode(true)));
+}
+
+function actualizarEstadoBatalla() {
+    const fighterOne = document.getElementById('fighter-one');
+    const fighterTwo = document.getElementById('fighter-two');
+    const battleButton = document.getElementById('battle-button');
+
+    battleButton.disabled =
+        !fighterOne.value ||
+        !fighterTwo.value ||
+        fighterOne.value === fighterTwo.value;
+}
+
+function crearResultadoFighter(superhero) {
+    const contenedor = document.createElement('div');
+    contenedor.className = 'battle-fighter__header';
+
+    if (superhero.images && (superhero.images.sm || superhero.images.xs)) {
+        const imagen = document.createElement('img');
+        imagen.className = 'battle-fighter__image';
+        imagen.src = superhero.images.sm || superhero.images.xs;
+        imagen.alt = `Imagen de ${superhero.name}`;
+        imagen.loading = 'lazy';
+        contenedor.appendChild(imagen);
+    }
+
+    const nombre = document.createElement('h4');
+    nombre.textContent = mostrarValor(superhero.name);
+    contenedor.appendChild(nombre);
+
+    return contenedor;
+}
+
+function compararFighter(contenedorId, superhero, puntuacionMedia) {
+    const contenedor = document.getElementById(contenedorId);
+    contenedor.replaceChildren();
+    contenedor.appendChild(crearResultadoFighter(superhero));
+
+    const puntuacion = document.createElement('p');
+    puntuacion.className = 'battle-fighter__score';
+    puntuacion.textContent = `Media: ${puntuacionMedia.toFixed(1)} / 100`;
+    contenedor.appendChild(puntuacion);
+
+    const lista = document.createElement('ul');
+    lista.className = 'battle-fighter__stats';
+
+    for (const estadistica of obtenerEstadisticas(superhero)) {
+        const fila = document.createElement('li');
+        fila.className = 'battle-fighter__stat';
+
+        const texto = document.createElement('span');
+        texto.textContent = `${estadistica.nombre}: ${estadistica.valor}`;
+
+        const barra = document.createElement('span');
+        barra.className = 'battle-fighter__bar';
+        barra.setAttribute('aria-hidden', 'true');
+
+        const relleno = document.createElement('span');
+        relleno.className = 'battle-fighter__bar-fill';
+        relleno.style.width = `${Math.max(0, Math.min(estadistica.valor, 100))}%`;
+        barra.appendChild(relleno);
+
+        fila.append(texto, barra);
+        lista.appendChild(fila);
+    }
+
+    contenedor.appendChild(lista);
+}
+
+function simularBatalla() {
+    const fighterOneId = document.getElementById('fighter-one').value;
+    const fighterTwoId = document.getElementById('fighter-two').value;
+    const fighterOne = superheroesLoaded.find(superhero => String(superhero.id) === fighterOneId);
+    const fighterTwo = superheroesLoaded.find(superhero => String(superhero.id) === fighterTwoId);
+
+    if (!fighterOne || !fighterTwo) {
+        return;
+    }
+
+    const calcularMedia = superhero => {
+        const estadisticas = obtenerEstadisticas(superhero);
+        return estadisticas.reduce((total, estadistica) => total + estadistica.valor, 0) / estadisticas.length;
+    };
+
+    const mediaOne = calcularMedia(fighterOne);
+    const mediaTwo = calcularMedia(fighterTwo);
+    const battleResults = document.getElementById('battle-results');
+    const battleWinner = document.getElementById('battle-winner');
+    const battleScore = document.getElementById('battle-score');
+
+    if (mediaOne === mediaTwo) {
+        battleWinner.textContent = 'Empate';
+        battleScore.textContent = `Ambos personajes tienen una media de ${mediaOne.toFixed(1)} puntos.`;
+    } else {
+        const ganador = mediaOne > mediaTwo ? fighterOne : fighterTwo;
+        battleWinner.textContent = `${ganador.name} gana según las estadísticas`;
+        battleScore.textContent =
+            `${fighterOne.name}: ${mediaOne.toFixed(1)} · ${fighterTwo.name}: ${mediaTwo.toFixed(1)} puntos de media`;
+    }
+
+    compararFighter('fighter-one-result', fighterOne, mediaOne);
+    compararFighter('fighter-two-result', fighterTwo, mediaTwo);
+    battleResults.hidden = false;
 }
 
 // Descarga la lista una sola vez y reutiliza la misma petición en búsquedas posteriores.
@@ -262,6 +396,8 @@ async function inicializarFiltros() {
 
     try {
         const superheroes = await cargarSuperheroes();
+        superheroesLoaded = superheroes;
+        poblarSimulador(superheroes);
         poblarFiltro(
             document.getElementById('publisher-filter'),
             superheroes.map(superhero => (superhero.biography || {}).publisher)
@@ -277,5 +413,9 @@ async function inicializarFiltros() {
         console.error('Error al cargar los filtros:', error);
     }
 }
+
+document.getElementById('fighter-one').addEventListener('change', actualizarEstadoBatalla);
+document.getElementById('fighter-two').addEventListener('change', actualizarEstadoBatalla);
+document.getElementById('battle-button').addEventListener('click', simularBatalla);
 
 inicializarFiltros();

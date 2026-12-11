@@ -450,6 +450,165 @@ main .hero-card__section {
     border-top: 1px solid var(--color-line);
 }
 
+#battle-arena {
+    display: grid;
+    gap: 1rem;
+    border-top: 3px solid var(--color-accent);
+}
+
+#battle-arena h2 {
+    margin-bottom: 0;
+}
+
+.battle-arena__notice {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-paper);
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.battle-arena__selectors {
+    display: grid;
+    gap: 0.75rem;
+    align-items: end;
+}
+
+.battle-arena__fighter {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.battle-arena__vs {
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    place-items: center;
+    justify-self: center;
+    border: 1px solid var(--color-ink);
+    border-radius: 50%;
+    color: var(--color-white);
+    background: var(--color-ink);
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+
+#battle-button {
+    width: 100%;
+}
+
+#battle-button:disabled {
+    border-color: var(--color-line);
+    color: var(--color-muted);
+    background: #dfe0da;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.battle-results[hidden] {
+    display: none;
+}
+
+.battle-results {
+    display: grid;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+}
+
+.battle-results__winner {
+    padding: 1rem;
+    border: 1px solid var(--color-ink);
+    border-left: 4px solid var(--color-accent);
+    background: #fafaf8;
+}
+
+.battle-results__winner h3 {
+    margin: 0.35rem 0;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+}
+
+.battle-results__winner p {
+    margin: 0;
+}
+
+.battle-results__label {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+}
+
+.battle-results__comparison {
+    display: grid;
+    gap: 1rem;
+}
+
+.battle-fighter {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--color-line);
+    background: #fafaf8;
+}
+
+.battle-fighter__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.battle-fighter__header h4 {
+    min-width: 0;
+    margin: 0;
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.battle-fighter__image {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 auto;
+    border: 1px solid var(--color-ink);
+    object-fit: cover;
+}
+
+.battle-fighter__score {
+    margin: 0.75rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.battle-fighter__stats {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.battle-fighter__stat {
+    display: grid;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+.battle-fighter__bar {
+    display: block;
+    height: 0.5rem;
+    overflow: hidden;
+    background: var(--color-line);
+}
+
+.battle-fighter__bar-fill {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+}
+
 #hero-image {
     display: block;
     width: min(100%, 240px);
@@ -795,6 +954,18 @@ dd + dt {
 }
 
 @media (min-width: 601px) {
+    .battle-arena__selectors {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    #battle-button {
+        width: fit-content;
+    }
+
+    .battle-results__comparison {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .site-footer {
         flex-direction: row;
         justify-content: space-between;

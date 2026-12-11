@@ -46,6 +46,46 @@
             <p id="search-status" role="status" aria-live="polite">Escribe un nombre o selecciona algún filtro.</p>
         </section>
 
+        <section id="battle-arena" aria-labelledby="battle-title">
+            <h2 id="battle-title">Comparador y simulador de batalla</h2>
+            <p class="battle-arena__notice">
+                Simulación ficticia basada únicamente en las estadísticas de la API.
+            </p>
+
+            <div class="battle-arena__selectors">
+                <div class="battle-arena__fighter">
+                    <label for="fighter-one">Primer héroe</label>
+                    <select id="fighter-one">
+                        <option value="">Selecciona un personaje</option>
+                    </select>
+                </div>
+
+                <span class="battle-arena__vs" aria-hidden="true">VS</span>
+
+                <div class="battle-arena__fighter">
+                    <label for="fighter-two">Segundo héroe</label>
+                    <select id="fighter-two">
+                        <option value="">Selecciona un personaje</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="battle-button" type="button" disabled>Simular batalla</button>
+
+            <div id="battle-results" class="battle-results" aria-live="polite" hidden>
+                <div class="battle-results__winner">
+                    <p class="battle-results__label">Resultado de la simulación</p>
+                    <h3 id="battle-winner"></h3>
+                    <p id="battle-score"></p>
+                </div>
+
+                <div class="battle-results__comparison">
+                    <div id="fighter-one-result" class="battle-fighter"></div>
+                    <div id="fighter-two-result" class="battle-fighter"></div>
+                </div>
+            </div>
+        </section>
+
         <section id="hero-results" aria-labelledby="results-title" aria-live="polite">
             <h2 id="results-title">Resultado</h2>
             <article id="hero-card" hidden>
