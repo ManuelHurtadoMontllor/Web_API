@@ -18,17 +18,32 @@
         <section aria-labelledby="search-title">
             <h2 id="search-title">Encuentra un superhéroe</h2>
             <form id="search-form" onsubmit="buscarSuperheroe(event)">
-                <label for="hero-search">Nombre o ID del superhéroe</label>
-                <input
-                    type="search"
-                    id="hero-search"
-                    name="hero"
-                    placeholder="Por ejemplo: Batman o 70"
-                    required
-                >
+                <div class="search-form__query">
+                    <label for="hero-search">Nombre o ID del superhéroe</label>
+                    <input
+                        type="search"
+                        id="hero-search"
+                        name="hero"
+                        placeholder="Por ejemplo: Batman o 70"
+                    >
+                </div>
+                <div class="search-form__filters">
+                    <div class="search-form__filter">
+                        <label for="publisher-filter">Editorial</label>
+                        <select id="publisher-filter" name="publisher">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="search-form__filter">
+                        <label for="alignment-filter">Alineación</label>
+                        <select id="alignment-filter" name="alignment">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                </div>
                 <button type="submit">Buscar</button>
             </form>
-            <p id="search-status" role="status" aria-live="polite"></p>
+            <p id="search-status" role="status" aria-live="polite">Escribe un nombre o selecciona algún filtro.</p>
         </section>
 
         <section id="hero-results" aria-labelledby="results-title" aria-live="polite">

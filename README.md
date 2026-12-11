@@ -8,8 +8,9 @@ para buscar personajes y mostrar información sobre ellos.
 
 La página incluye un formulario de búsqueda y una zona para los resultados.
 JavaScript descarga la lista JSON una vez y filtra los personajes por nombre
-(sin distinguir mayúsculas) o por ID exacto. Los resultados se muestran en
-tarjetas desplegables. El resumen muestra el nombre, una miniatura y el ID;
+(sin distinguir mayúsculas), por ID exacto, por editorial o por alineación.
+Estos criterios se pueden combinar, y también se puede buscar solo con filtros.
+Los resultados se muestran en tarjetas desplegables. El resumen muestra el nombre, una miniatura y el ID;
 al abrirlo aparecen la imagen, el slug, las estadísticas de poder, la
 apariencia, la biografía, el trabajo y las conexiones. Los campos ausentes se
 indican como "No disponible".

@@ -1,4 +1,10 @@
 const SUPERHEROES_URL = 'https://akabab.github.io/superhero-api/api/all.json';
+const ALINEACION_LABELS = {
+    '-': 'Sin datos',
+    bad: 'Malo',
+    good: 'Bueno',
+    neutral: 'Neutral'
+};
 let superheroesPromise;
 
 function mostrarValor(valor) {
@@ -35,6 +41,21 @@ function crearSeccionDatos(titulo, datos) {
     return seccion;
 }
 
+function poblarFiltro(select, valores, formatear = valor => valor) {
+    const valorSeleccionado = select.value;
+    const opciones = [...new Set(valores
+        .filter(valor => typeof valor === 'string' && valor.trim())
+        .map(valor => valor.trim()))]
+        .sort((a, b) => a.localeCompare(b, 'es'));
+
+    select.replaceChildren(new Option('Todas', ''));
+    for (const valor of opciones) {
+        select.appendChild(new Option(formatear(valor), valor));
+    }
+
+    select.value = opciones.includes(valorSeleccionado) ? valorSeleccionado : '';
+}
+
 // Descarga la lista una sola vez y reutiliza la misma petición en búsquedas posteriores.
 async function cargarSuperheroes() {
     if (!superheroesPromise) {
@@ -68,29 +89,44 @@ async function buscarSuperheroe(event) {
     const searchStatus = document.getElementById('search-status');
 
     try {
-        // Normalizamos el texto para que la búsqueda no distinga mayúsculas ni espacios externos.
-        const searchTerm = document.getElementById('hero-search').value.trim().toLowerCase();
-
-        if (!searchTerm) {
-            searchStatus.textContent = 'Escribe el nombre o el ID de un superhéroe.';
-            return;
-        }
-
         // Obtenemos la lista completa; las búsquedas posteriores reutilizan los datos descargados.
         const superheroes = await cargarSuperheroes();
+        const publisherFilter = document.getElementById('publisher-filter');
+        const alignmentFilter = document.getElementById('alignment-filter');
+        const biography = superhero => superhero.biography || {};
 
-        // Buscamos coincidencias parciales por nombre o coincidencias exactas por ID.
-        const resultados = superheroes.filter(superhero =>
-            superhero.name.toLowerCase().includes(searchTerm) ||
-            String(superhero.id) === searchTerm
+        poblarFiltro(publisherFilter, superheroes.map(superhero => biography(superhero).publisher));
+        poblarFiltro(
+            alignmentFilter,
+            superheroes.map(superhero => biography(superhero).alignment),
+            valor => ALINEACION_LABELS[valor] || valor
         );
 
-        // Quitamos las tarjetas anteriores para mostrar únicamente los resultados actuales.
+        const searchTerm = document.getElementById('hero-search').value.trim().toLowerCase();
+        const publisher = publisherFilter.value;
+        const alignment = alignmentFilter.value;
         const contenedorResultados = document.getElementById('hero-results');
         contenedorResultados.querySelectorAll('.hero-card').forEach(tarjeta => tarjeta.remove());
 
+        if (!searchTerm && !publisher && !alignment) {
+            searchStatus.textContent = 'Escribe un nombre o selecciona algún filtro.';
+            return;
+        }
+
+        // Combinamos la búsqueda por nombre o ID con los filtros seleccionados.
+        const resultados = superheroes.filter(superhero => {
+            const coincideTexto = !searchTerm ||
+                superhero.name.toLowerCase().includes(searchTerm) ||
+                String(superhero.id) === searchTerm;
+            const datosBiograficos = biography(superhero);
+
+            return coincideTexto &&
+                (!publisher || datosBiograficos.publisher === publisher) &&
+                (!alignment || datosBiograficos.alignment === alignment);
+        });
+
         if (resultados.length === 0) {
-            searchStatus.textContent = 'No se encontraron superhéroes con ese nombre o ID.';
+            searchStatus.textContent = 'No se encontraron superhéroes con esos criterios.';
             return;
         }
 
@@ -220,3 +256,26 @@ async function buscarSuperheroe(event) {
         console.error('Error al buscar el superhéroe:', error);
     }
 }
+
+async function inicializarFiltros() {
+    const searchStatus = document.getElementById('search-status');
+
+    try {
+        const superheroes = await cargarSuperheroes();
+        poblarFiltro(
+            document.getElementById('publisher-filter'),
+            superheroes.map(superhero => (superhero.biography || {}).publisher)
+        );
+        poblarFiltro(
+            document.getElementById('alignment-filter'),
+            superheroes.map(superhero => (superhero.biography || {}).alignment),
+            valor => ALINEACION_LABELS[valor] || valor
+        );
+        searchStatus.textContent = 'Escribe un nombre o selecciona algún filtro.';
+    } catch (error) {
+        searchStatus.textContent = 'No se pudieron cargar los filtros. Puedes intentarlo de nuevo al buscar.';
+        console.error('Error al cargar los filtros:', error);
+    }
+}
+
+inicializarFiltros();

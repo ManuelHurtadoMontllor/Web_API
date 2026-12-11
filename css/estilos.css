@@ -146,6 +146,7 @@ label {
 }
 
 input,
+select,
 button {
     min-height: 3.25rem;
     border: 1px solid var(--color-ink);
@@ -161,19 +162,40 @@ input {
     transition: border-color 150ms ease, background-color 150ms ease;
 }
 
+select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    color: var(--color-ink);
+    background: #f7f7f5;
+}
+
 input::placeholder {
     color: var(--color-muted);
 }
 
-input:focus {
+input:focus,
+select:focus {
     border-color: var(--color-accent);
     background: var(--color-white);
 }
 
 input:focus-visible,
+select:focus-visible,
 button:focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 3px;
+}
+
+#search-form .search-form__query,
+#search-form .search-form__filter {
+    display: grid;
+    gap: 0.5rem;
+}
+
+#search-form .search-form__filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
 }
 
 button {
@@ -515,10 +537,19 @@ dd + dt {
         grid-column: 2;
         grid-row: 1 / span 2;
         grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
     }
 
-    #search-form label {
+    #search-form .search-form__query {
         grid-column: 1 / -1;
+    }
+
+    #search-form .search-form__filters {
+        grid-column: 1;
+    }
+
+    #search-form button {
+        grid-column: 2;
     }
 
     #search-status {
